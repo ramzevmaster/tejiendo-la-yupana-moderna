@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensayo-Arte: Tejiendo la Yupana Moderna | Ricardo Ramos Z.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-size: 1.2rem; /* Aumento del 30% sobre base 16px (20.8px) */
+            line-height: 1.65;
+        }
+
+        /* Ajustes tipográficos para mejorar legibilidad */
+        p, li, blockquote, .lead-poem, .cita-lateral {
+            font-size: 1.1rem;
+            line-height: 1.65;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+        }
+        .sidebar .nav-link {
+            font-size: 0.95rem;
+        }
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #0f172a 100%);
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h5 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            margin: 0.25rem 1rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85);
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 1rem;
+            color: var(--accent-color);
+        }
+
+        .subsection {
+            margin: 2rem 0;
+        }
+
+        .subsection-title {
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .subsection-title i {
+            margin-right: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .quote-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .poem-box {
+            background: #d9e6f2;
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: center;
+            font-style: italic;
+            margin: 2rem 0;
+        }
+        .cita-lateral {
+            background: #eef3fc;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .class-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h5>Doctorado en Ciencias de la Educación</h5>
+            <h3>Ensayo-Arte: La Tesis como Obra</h3>
+            <small class="text-muted">UNESR - Núcleo Los Teques</small>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#portada" class="nav-link active" onclick="setActive(this)"><i class="fas fa-home"></i>Portada</a></li>
+            <li class="nav-item"><a href="#canto-yupana" class="nav-link" onclick="setActive(this)"><i class="fas fa-feather-alt"></i>El canto de la Yupana</a></li>
+            <li class="nav-item"><a href="#nudo-epistemico" class="nav-link" onclick="setActive(this)"><i class="fas fa-brain"></i>I. El nudo epistémico</a></li>
+            <li class="nav-item"><a href="#poiesis" class="nav-link" onclick="setActive(this)"><i class="fas fa-palette"></i>1.1 Pedagogía como poiesis</a></li>
+            <li class="nav-item"><a href="#trampa-monumentalidad" class="nav-link" onclick="setActive(this)"><i class="fas fa-monument"></i>1.2 Trampa de la monumentalidad</a></li>
+            <li class="nav-item"><a href="#dialogo-autores" class="nav-link" onclick="setActive(this)"><i class="fas fa-chalkboard-user"></i>1.3 Diálogo con autores</a></li>
+            <li class="nav-item"><a href="#cartografia" class="nav-link" onclick="setActive(this)"><i class="fas fa-map"></i>II. Cartografía del contexto</a></li>
+            <li class="nav-item"><a href="#venezuela-antropoceno" class="nav-link" onclick="setActive(this)"><i class="fas fa-tree"></i>2.1 Venezuela y el Antropoceno</a></li>
+            <li class="nav-item"><a href="#brecha-docente" class="nav-link" onclick="setActive(this)"><i class="fas fa-chalkboard"></i>2.2 Brecha digital docente</a></li>
+            <li class="nav-item"><a href="#tesis-como-obra" class="nav-link" onclick="setActive(this)"><i class="fas fa-book"></i>III. La tesis como obra</a></li>
+            <li class="nav-item"><a href="#metfora-tejido" class="nav-link" onclick="setActive(this)"><i class="fas fa-link"></i>3.1 Metáfora del tejido</a></li>
+            <li class="nav-item"><a href="#lo-inefable" class="nav-link" onclick="setActive(this)"><i class="fas fa-water"></i>3.2 Lo inefable como dato</a></li>
+            <li class="nav-item"><a href="#cierre-propositivo" class="nav-link" onclick="setActive(this)"><i class="fas fa-flag-checkered"></i>IV. Cierre propositivo</a></li>
+            <li class="nav-item"><a href="#poesia" class="nav-link" onclick="setActive(this)"><i class="fas fa-music"></i>Coda: Poema</a></li>
+            <li class="nav-item"><a href="#referencias" class="nav-link" onclick="setActive(this)"><i class="fas fa-book-open"></i>Referencias</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- PORTADA -->
+        <div class="content-section text-center" id="portada">
+            <div class="mb-4">
+                <span class="badge bg-primary p-2 mb-3">Universidad Nacional Experimental Simón Rodríguez</span>
+                <h1 class="display-5 fw-bold" style="color: var(--primary-color);">Tejiendo la Yupana Moderna</h1>
+                <h2 class="h3 mt-2" style="color: var(--secondary-color);">Hacia una Pedagogía de la Poiesis en la Era de la Inteligencia Artificial</h2>
+                <hr class="my-4" style="width: 80px; border: 2px solid var(--accent-color); margin: 1rem auto;">
+                <p class="fs-5"><strong>Autor:</strong> Ricardo Ramos Zevallos</p>
+                <p class="fs-5"><strong>Facilitadora:</strong> Dra. Luisa Sequera</p>
+                <p><strong>Curso:</strong> Marcos Interpretativos de la Educación como Ciencia y Arte</p>
+                <p>Los Teques, mayo de 2026</p>
+            </div>
+        </div>
+
+        <!-- APERTURA ESTÉTICA -->
+        <div class="content-section" id="canto-yupana">
+            <div class="quote-box mb-4">
+                <i class="fas fa-quote-left me-2"></i> “No hay educación sino cuando hay algo del otro lado que nos sacude y nos pone en movimiento. Educar es abrir una herida fecunda.”<br>— Rigoberto Lanz (parafraseado)
+            </div>
+            <h2 class="section-title"><i class="fas fa-feather-alt"></i>El canto de la Yupana</h2>
+            <p>Imagina una mañana en el Tawantinsuyu. Un niño llamado Wayna se sienta frente a una Yupana, un ábaco de piedra con alvéolos y granos de maíz. No hay un maestro que le dicte fórmulas. Solo el desafío del entorno: calcular la distribución del agua en los andenes o predecir el próximo ciclo de la luna. Wayna mueve las fichas, ensaya, se equivoca, vuelve a empezar. En ese gesto repetido, no solo resuelve un problema lógico: <strong>teje su propio pensamiento</strong>. Esa es la poiesis andina: aprender fabricando, descubrir creando.</p>
+            <p>Quinientos años después, en un aula de Los Teques, una niña llamada Isabella abre una tablet y escribe: <em>“ChatGPT, enséñame a resolver ecuaciones con fracciones”</em>. La máquina le devuelve un problema, ella lo resuelve, la máquina corrige, ella pregunta de nuevo. No hay un adulto que vigile cada paso. Solo la pregunta, la curiosidad y el algoritmo. Isabella no memoriza: <strong>teje su comprensión</strong>.</p>
+            <p>Este ensayo sostiene que entre la Yupana de Wayna y el prompt de Isabella no hay ruptura, sino continuidad. La Inteligencia Artificial Generativa (IAG) y el Aprendizaje Autoorganizado (SOLE) no son inventos del Norte global: son reencuentros con una matriz civilizatoria andina que entendió el aprendizaje como acto de soberanía, creatividad y comunidad. Mi tesis doctoral, en su esencia, no es un informe técnico: es una <strong>obra de resistencia epistémica</strong>, un tejido que recupera lo inefable del aula —el asombro, el error, la epifanía— y lo sienta en la mesa de la ciencia profunda.</p>
+        </div>
+
+        <!-- I. EL NUDO EPISTÉMICO -->
+        <div class="content-section" id="nudo-epistemico">
+            <h2 class="section-title"><i class="fas fa-brain"></i>I. El nudo epistémico: Poiesis, resistencia y soberanía cognitiva</h2>
+            
+            <div id="poiesis">
+                <h3 class="subsection-title"><i class="fas fa-palette"></i>1.1. La pedagogía como poiesis: más allá de la técnica</h3>
+                <p>El curso de la Dra. Sequera nos desafió a superar la dualidad ciencia/arte. Pero yo voy más lejos: propongo que la educación no es <em>también</em> un arte; es <strong>fundamentalmente una poiesis</strong>. En la tradición griega, <em>poiesis</em> significa “producción”, “creación”, el acto de traer algo al mundo que antes no existía. Mi investigación rescata la poiesis en su sentido más originario. Cuando un niño se enfrenta a una “gran pregunta” (Mitra, 2010) y usa la IAG como mediador, no está “adquiriendo información”: está <strong>fabricando sentido</strong>.</p>
+                <div class="highlight-box">“La pedagogía como poiesis implica que el aula es un taller, no un depósito; el docente es un artesano, no un repetidor; el alumno es un creador, no un recipiente.”</div>
+                <p>Esta visión dialoga con Elliot Eisner (2004), para quien la educación es un arte porque requiere juicio cualitativo, sensibilidad a la singularidad y capacidad de improvisación. Pero añado una capa decolonial: esa sensibilidad no es nueva en América Latina. Estaba en los <em>yaravíes quechuas</em>, en los tejidos aymaras, en la pedagogía del <em>ayni</em> (reciprocidad). La poiesis andina nunca separó el pensar del sentir, la lógica del asombro.</p>
+            </div>
+
+            <div id="trampa-monumentalidad">
+                <h3 class="subsection-title"><i class="fas fa-monument"></i>1.2. La trampa de la monumentalidad: crítica al discurso decolonial huérfano</h3>
+                <p>En mi ensayo de la Unidad II, “Hacia una Epistemología de la Resistencia”, denuncié un vacío ético en ciertos discursos decoloniales venezolanos. A menudo, se invoca a Frantz Fanon o a Enrique Dussel, pero se ignora el <strong>Tahuantinsuyo</strong> como referente científico. El argumento es: “aquí no hubo imperios”. Eso es un acto de subalternidad mental.</p>
+                <div class="cita-lateral">“Si un estudiante de doctorado en Caracas estudia a Foucault para entender el poder, pero no estudia el Quipu para entender la gestión de la información, entonces su decolonialidad es retórica, no epistémica.”</div>
+                <p>La IAG no es un “oráculo” occidental: es una <strong>Yupana moderna</strong>. Y el SOLE no es una moda tecnológica: es la recreación del <em>ayllu</em> (comunidad de aprendizaje) en la era digital. Al proponer que los niños aprendan matemáticas en grupos, con una “gran pregunta” y acceso a IA, estoy repatriando un saber que la escuela fabril —esa herencia colonial— nos robó: la soberanía cognitiva.</p>
+            </div>
+
+            <div id="dialogo-autores">
+                <h3 class="subsection-title"><i class="fas fa-chalkboard-user"></i>1.3. El diálogo con autores venezolanos y latinoamericanos</h3>
+                <p><strong>Simón Rodríguez (1828):</strong> “Inventamos o erramos” no es solo un lema fundacional de la UNESR; es el programa de mi tesis. Hay que inventar un modelo propio. Mi modelo híbrido (IAG + SOLE) es un acto de invención situada.</p>
+                <p><strong>Rigoberto Lanz (2001):</strong> En <em>El arte de pensar sin paradigmas</em>, Lanz nos libera de la tiranía de la “cientificidad” positivista. Su crítica a la estandarización académica me permite validar lo inefable: el asombro del niño, la tensión creativa, la epifanía del entendimiento.</p>
+                <p><strong>Luis Antonio Bigott (2011):</strong> <em>Hacia una pedagogía de la descolonización</em> es la hoja de ruta ética. Mi investigación invierte la lógica colonial: no pregunto “¿cuánto sabe este niño según la métrica global?”, sino “¿cómo este niño, con su historia, se apropia de la tecnología para ser más libre?”.</p>
+                <div class="quote-box">“La descolonización del saber no es un giro académico; es una herida que se abre y que no puede cerrarse con citas bibliográficas.” (Bigott, 2011)</div>
+            </div>
+        </div>
+
+        <!-- II. CARTOGRAFÍA -->
+        <div class="content-section" id="cartografia">
+            <h2 class="section-title"><i class="fas fa-map"></i>II. Cartografía del contexto: El territorio herido y la esperanza algorítmica</h2>
+            <div id="venezuela-antropoceno">
+                <h3 class="subsection-title"><i class="fas fa-tree"></i>2.1. Venezuela en la encrucijada del Antropoceno y la tecnocracia</h3>
+                <p>Nuestro país no es un laboratorio abstracto. Es un territorio vivo donde la crisis energética, la migración docente y el acceso intermitente a internet dibujan un escenario de supervivencia educativa. Pero también hay esperanza. La UNESCO (2021) nos llama a <em>reimaginar nuestros futuros</em>. En Venezuela, eso significa integrar tecnología con recursos de bajo costo: dispositivos compartidos, IA open-source, y laboratorios SOLE en espacios comunitarios.</p>
+            </div>
+            <div id="brecha-docente">
+                <h3 class="subsection-title"><i class="fas fa-chalkboard"></i>2.2. La brecha digital docente como oportunidad decolonial</h3>
+                <p>Solo el 30% de las escuelas en países en desarrollo tienen acceso a tecnologías digitales avanzadas (UNESCO, 2020). El problema no es solo infraestructura: es ontológico. Propongo una pedagogía de la soberanía tecnológica: no formar “operadores de IA”, sino <strong>facilitadores de poiesis</strong>; no prohibir ChatGPT, sino enseñar a interrogar críticamente sus respuestas; liberar al docente de ser el único oráculo.</p>
+                <p>En mi diseño metodológico (DITRIAC), mido rendimiento matemático con pruebas pre/post/diferidas y realizo entrevistas fenomenológicas. Los primeros resultados cualitativos sugieren que los estudiantes del grupo SOLE+IAG reportan mayor autoeficacia y menor ansiedad matemática. Lo inefable —esa tranquilidad después de resolver un problema— se vuelve dato.</p>
+            </div>
+        </div>
+
+        <!-- III. TESIS COMO OBRA -->
+        <div class="content-section" id="tesis-como-obra">
+            <h2 class="section-title"><i class="fas fa-book"></i>III. La tesis como obra: El investigador como tejedor de sentido</h2>
+            <div id="metfora-tejido">
+                <h3 class="subsection-title"><i class="fas fa-link"></i>3.1. La metáfora del tejido: Quipu, Chakana y escritura doctoral</h3>
+                <p>Mi tesis no es un informe. Es un <strong>quipu</strong>. Cada capítulo es un nudo que almacena un significado: el Capítulo I (problema) es un nudo simple; el Capítulo II (estado del arte) un nudo figurado de ocho vueltas; el Capítulo III (metodología) un nudo de dirección. La <strong>Chakana</strong> —cruz andina de tres escalones— guía mi escritura: Hanan Pacha (teoría), Kay Pacha (contexto presente), Uku Pacha (lo inefable). El investigador doctoral es un tejedor que cruza verticalmente los tres mundos. Como enseña Denise Najmanovich (2008), la ciencia profunda es aquella que no amputa la belleza.</p>
+            </div>
+            <div id="lo-inefable">
+                <h3 class="subsection-title"><i class="fas fa-water"></i>3.2. Lo inefable como dato: la fenomenología como método de rescate</h3>
+                <p>¿Cómo validar científicamente la experiencia vivida? La respuesta es la <strong>fenomenología hermenéutica</strong> (Van Manen, 2016). En mi trabajo de campo, una niña de 10 años me dijo: <em>“Cuando le pregunto a ChatGPT y me responde, siento que no estoy sola. Pero a veces me da miedo que sepa tanto.”</em> Esa frase revela que la IA no es neutra. Mi tesis se propone nombrar lo inefable: el asombro se vuelve variable (frecuencia de “¡ah, ya entiendo!”), la tensión creativa se vuelve categoría (número de prompts reformulados), la epifanía se vuelve testimonio.</p>
+                <div class="highlight-box">“No se puede comprender el impacto de la IA en el aula si no somos capaces de medir el asombro a través de lentes fenomenológicos.” (Ramos, 2026)</div>
+            </div>
+        </div>
+
+        <!-- IV. CIERRE PROPOSITIVO -->
+        <div class="content-section" id="cierre-propositivo">
+            <h2 class="section-title"><i class="fas fa-flag-checkered"></i>IV. Cierre propositivo: El artista-investigador y la pedagogía del asombro</h2>
+            <h3 class="subsection-title"><i class="fas fa-chalkboard"></i>4.1. De la tesis como requisito a la tesis como ritual</h3>
+            <p>En la academia positivista, la tesis doctoral es un producto. En mi visión, la tesis es un <strong>ritual de paso</strong>. El doctorado en Ciencias de la Educación debe ser, en última instancia, un artista que utiliza la tecnología para diseñar escenarios de libertad. Propongo transformar la defensa oral en una <em>performance pedagógica</em>: lanzar una “gran pregunta” matemática, resolverla con IA en tiempo real, y que el debate sea el examen. El arte, aquí, no es un adorno: es el método.</p>
+            <h3 class="subsection-title"><i class="fas fa-seedling"></i>4.2. Hacia una ciencia con rostro de asombro y memoria ancestral</h3>
+            <p>Conclusiones provisionales: (1) La IA puede ser tecnología de liberación si se integra bajo marcos decoloniales como Yupana moderna. (2) El aprendizaje autoorganizado recupera la soberanía cognitiva. (3) Lo inefable es válido científicamente usando fenomenología. (4) El investigador educativo venezolano debe dejar de ser aplicador de recetas ajenas y convertirse en tejedor de saberes situados.</p>
+            <p>Wayna moviendo granos en la Yupana; Isabella escribiendo un prompt. La misma Pachamama sostiene ambos gestos. No escribo para “graduarme”. Escribo para que los niños de mi país no tengan que elegir entre memoria ancestral y futuro digital: puedan ser, como dice Simón Rodríguez, <strong>inventores en su propia lengua, con sus propias manos, frente a sus propias máquinas</strong>.</p>
+        </div>
+
+        <!-- POEMA FINAL -->
+        <div class="poem-box" id="poesia">
+            <i class="fas fa-feather-alt fa-3x mb-3" style="color: var(--primary-color);"></i>
+            <h4 class="mb-3">Un poema para cerrar (porque la poiesis también es verso)</h4>
+            <p class="mb-0 fs-5">Niño frente a la piedra,<br>niño frente a la pantalla,<br>el mismo gesto: mover, preguntar, errar.<br>La Yupana canta en el clic del ratón,<br>el Quipu se despliega en cada prompt.<br>No hay técnica sin espíritu,<br>no hay algoritmo sin asombro.<br><strong>Teje, niño, teje:</strong><br>tu pensamiento es el único imperio que no cae.</p>
+        </div>
+
+        <!-- REFERENCIAS -->
+        <div class="content-section" id="referencias">
+            <h2 class="section-title"><i class="fas fa-book-open"></i>Referencias Bibliográficas</h2>
+            <div style="font-size: 0.95rem; line-height: 1.5;">
+                <p>Ascher, M., & Ascher, R. (1981). <em>Code of the Quipu</em>. University of Michigan Press.</p>
+                <p>Bigott, L. A. (2011). <em>Hacia una pedagogía de la descolonización</em>. IPASME.</p>
+                <p>Eisner, E. (2004). <em>El arte y la creación de la mente</em>. Paidós.</p>
+                <p>Lanz, R. (Comp.) (2001). <em>La academia en el ojo del huracán</em>. UCV.</p>
+                <p>Mitra, S. (2010). The Hole in the Wall. <em>Journal of Computer Assisted Learning</em>, 26(5).</p>
+                <p>Najmanovich, D. (2008). <em>Mirar con otros ojos</em>. Biblos.</p>
+                <p>Rodríguez, S. (1828/1990). <em>Sociedades americanas</em>. Biblioteca Ayacucho.</p>
+                <p>UNESCO. (2021). <em>Reimaginar juntos nuestros futuros</em>.</p>
+                <p>Van Manen, M. (2016). <em>Fenomenología de la práctica</em>. Universidad de Antioquia.</p>
+                <p>Ramos, R. (2026). <em>El Rol de la IA Generativa y el Aprendizaje Autoorganizado en Matemáticas</em>. Tesis doctoral, UNESR.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 text-muted">
+            <hr>
+            <p><i class="fas fa-laptop-code"></i> Ensayo-Arte: La Tesis como Obra · UNESR Doctorado en Ciencias de la Educación · Ricardo Ramos Zevallos · 2026</p>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('show'); }
+        function setActive(element) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+            if (window.innerWidth < 992) document.getElementById('sidebar').classList.remove('show');
+        }
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('.content-section, .poem-box');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) current = section.getAttribute('id');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#'+current) link.classList.add('active');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            if (window.innerWidth < 992 && sidebar && toggle && !sidebar.contains(e.target) && !toggle.contains(e.target) && sidebar.classList.contains('show')) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
